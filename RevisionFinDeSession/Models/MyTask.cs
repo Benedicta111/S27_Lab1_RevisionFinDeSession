@@ -7,8 +7,13 @@ namespace RevisionFinDeSession.Models
     public class MyTask
     {
         public int Id { get; set; }
+        [StringLength(64,MinimumLength =4)]
         public string Name { get; set; }
+        [StringLength(1024, MinimumLength = 10)]
         public string Comments { get; set; }
         public DateTime? CompletionDate { get; set; }
+        [ValidateNever]
+        public Project Project { get; set; }
+        public int ProjectId { get; set; }
     }
 }

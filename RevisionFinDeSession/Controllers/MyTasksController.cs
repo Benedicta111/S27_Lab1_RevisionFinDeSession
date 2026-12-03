@@ -24,7 +24,16 @@ namespace RevisionFinDeSession.Controllers
 
         // GET: Taches/Create
         public IActionResult Create()
+            
         {
+           
+
+            ViewBag.SelectList = _context.Projects.Select(t => new SelectListItem
+            {
+                Text = t.Name,
+                Value = t.Id.ToString()
+            });
+
             return View();
         }
 
@@ -41,6 +50,13 @@ namespace RevisionFinDeSession.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+            ViewBag.SelectList = _context.Projects.Select(t => new SelectListItem
+            {
+                Text = t.Name,
+                Value = t.Id.ToString()
+            });
+            
+
             return View(tache);
         }
 

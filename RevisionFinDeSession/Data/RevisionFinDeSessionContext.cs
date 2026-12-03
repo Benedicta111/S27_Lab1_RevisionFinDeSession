@@ -13,7 +13,7 @@ namespace RevisionFinDeSession.Data
             : base(options)
         {
         }
-
+      
         public DbSet<Project> Projects { get; set; } = default!;
         public DbSet<MyTask> MyTasks { get; set; } = default!;
     }
