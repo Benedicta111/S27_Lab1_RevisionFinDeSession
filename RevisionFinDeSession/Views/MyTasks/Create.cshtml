@@ -23,10 +23,10 @@
                 <span asp-validation-for="Comments" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <select class=" form-select" asp-for="@Model.Project.Id" asp-items="@ViewBag.SelectList">
+                <select class=" form-select" asp-for="@Model.ProjectId" asp-items="@ViewBag.SelectList">
                     <option >--Select Project--</option>
                 </select>
-                <span asp-validation-for="@Model.Project.Id" class="text-danger"></span>
+                <span asp-validation-for="@Model.ProjectId" class="text-danger"></span>
             </div>
 
             <div class="form-group">
