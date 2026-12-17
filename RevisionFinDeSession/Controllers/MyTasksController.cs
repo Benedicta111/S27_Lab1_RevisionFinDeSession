@@ -83,20 +83,17 @@ namespace RevisionFinDeSession.Controllers
         }
 
         // TODO: Ajouter une méthode Delete pour supprimer une tâche
-        public async Task<JsonResult> Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
             MyTask tache = await _context.MyTasks.FindAsync(id);
 
-            if (tache == null)
+            if (tache != null)
             {
-                return Json(new { success = false });
+                _context.MyTasks.Remove(tache);
+                await _context.SaveChangesAsync();
             }
 
-            _context.MyTasks.Remove(tache);
-
-            await _context.SaveChangesAsync();
-
-            return Json(new { success = true });
+            return Ok();
         }
 
     }
